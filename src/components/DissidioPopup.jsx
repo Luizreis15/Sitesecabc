@@ -5,8 +5,11 @@ import { X, ArrowRight } from 'lucide-react';
 
 // Pop-up do Dissídio/Convenção Coletiva 2026/2027.
 // Abre uma vez por visita (sessionStorage) e leva para a página do dissídio.
+// Celular: cartão compacto com retrato no topo, sempre cabe na tela (altura máxima = viewport).
+// Desktop (sm+): duas colunas, foto de meio corpo à esquerda.
 const DESTINO = 'https://secdissidio.site';
 const CHAVE = 'popupDissidio2026';
+const CONQUISTAS = ['Fim da escala 6x1', 'Sede própria em São Caetano', 'Espaço da Beleza em Mauá'];
 
 const DissidioPopup = () => {
   const [aberto, setAberto] = useState(false);
@@ -31,7 +34,7 @@ const DissidioPopup = () => {
       setAberto(false);
     };
     window.addEventListener('keydown', onKey);
-    const foco = setTimeout(() => botaoRef.current?.focus(), 350);
+    const foco = setTimeout(() => botaoRef.current?.focus({ preventScroll: true }), 350);
     return () => {
       document.body.style.overflow = anterior;
       window.removeEventListener('keydown', onKey);
@@ -47,10 +50,14 @@ const DissidioPopup = () => {
     window.open(DESTINO, '_blank', 'noopener,noreferrer');
   };
 
+  const entra = (delay) => (reduz
+    ? {}
+    : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay } });
+
   return createPortal(
     <AnimatePresence>
       {aberto && (
-        <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-3 sm:p-6">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6">
           <motion.div
             className="absolute inset-0 bg-navy-deep/75 backdrop-blur-sm"
             onClick={fechar}
@@ -64,89 +71,105 @@ const DissidioPopup = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="dissidio-popup-titulo"
-            className="relative w-full max-w-[880px] overflow-hidden rounded-3xl bg-white shadow-2xl cursor-pointer"
+            className="relative w-full max-w-[360px] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-3xl bg-white shadow-2xl cursor-pointer sm:max-w-[880px] sm:overflow-hidden"
             onClick={irParaPagina}
-            initial={reduz ? { opacity: 0 } : { opacity: 0, y: 60, scale: 0.96 }}
+            initial={reduz ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduz ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.97 }}
+            exit={reduz ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}
           >
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); fechar(); }}
-              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:bg-navy/10 sm:text-navy sm:hover:bg-navy/20"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/30 sm:h-10 sm:w-10 sm:bg-navy/10 sm:text-navy sm:hover:bg-navy/20"
               aria-label="Fechar"
             >
-              <X size={20} strokeWidth={2.5} />
+              <X size={18} strokeWidth={2.5} />
             </button>
 
-            <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
-              {/* Painel da foto */}
-              <div className="relative h-[230px] overflow-hidden bg-gradient-to-br from-primary via-navy to-navy-deep sm:h-auto sm:min-h-[460px]">
+            <div className="sm:grid sm:grid-cols-[0.9fr_1.1fr]">
+              {/* CELULAR: faixa azul com retrato redondo */}
+              <div className="relative overflow-hidden bg-gradient-to-br from-primary via-navy to-navy-deep px-5 pb-5 pt-6 sm:hidden">
+                <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full border-2 border-white/10 border-t-accent/60" />
+                <div className="pointer-events-none absolute -bottom-24 -left-10 h-44 w-44 rounded-full border-2 border-white/10" />
+                <div className="relative flex items-center gap-4 pr-8">
+                  <motion.div
+                    className="h-[84px] w-[84px] flex-none overflow-hidden rounded-full bg-gradient-to-b from-primary to-navy ring-4 ring-accent/80 shadow-xl"
+                    initial={reduz ? false : { scale: 0.7, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.2, type: 'spring', stiffness: 220, damping: 16 }}
+                  >
+                    <img
+                      src="/images/dissidio/ademar-rosto.png"
+                      alt="Ademar Gonçalves Ferreira, presidente do SECABC"
+                      className="h-full w-full object-cover object-top pt-1"
+                      width="360"
+                      height="360"
+                    />
+                  </motion.div>
+                  <div className="min-w-0">
+                    <p className="font-heading text-[10px] font-extrabold uppercase tracking-[0.12em] text-accent">
+                      Dissídio / Convenção 2026/2027
+                    </p>
+                    <p className="mt-1 font-heading text-sm font-extrabold leading-tight text-white">Ademar Gonçalves Ferreira</p>
+                    <p className="text-xs text-white/75">Presidente do SECABC</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* DESKTOP: painel com foto de meio corpo */}
+              <div className="relative hidden min-h-[460px] overflow-hidden bg-gradient-to-br from-primary via-navy to-navy-deep sm:block">
                 <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border-2 border-white/10 border-t-accent/60" />
                 <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full border-2 border-white/10 border-r-accent/40" />
                 <div className="pointer-events-none absolute -bottom-20 left-1/2 h-56 w-80 -translate-x-1/2 rounded-full bg-accent/25 blur-3xl" />
                 <motion.img
-                  src="/images/dissidio/ademar-popup.png"
+                  src="/images/dissidio/ademar-meio-corpo.png"
                   alt="Ademar Gonçalves Ferreira, presidente do SECABC"
-                  className="absolute bottom-[-53%] left-1/2 h-[150%] w-auto max-w-none drop-shadow-2xl sm:bottom-[-30%] sm:h-[125%]"
-                  style={{ x: '-50%' }}
-                  initial={reduz ? false : { y: 50, opacity: 0 }}
+                  className="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-full object-contain object-bottom drop-shadow-2xl"
+                  initial={reduz ? false : { y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.25, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
                 />
-                <div className="absolute bottom-3 left-3 rounded-xl bg-white/95 px-3 py-2 shadow-lg sm:bottom-5 sm:left-5">
-                  <p className="font-heading text-xs font-extrabold text-navy-deep sm:text-sm">Ademar Gonçalves Ferreira</p>
-                  <p className="text-[11px] text-brand-ui sm:text-xs">Presidente do SECABC</p>
+                <div className="absolute bottom-5 left-5 rounded-xl bg-white/95 px-3 py-2 shadow-lg">
+                  <p className="font-heading text-sm font-extrabold text-navy-deep">Ademar Gonçalves Ferreira</p>
+                  <p className="text-xs text-brand-ui">Presidente do SECABC</p>
                 </div>
               </div>
 
               {/* Conteúdo */}
-              <div className="flex flex-col justify-center gap-4 p-6 sm:p-10">
+              <div className="flex flex-col gap-3 p-5 sm:justify-center sm:gap-4 sm:p-10">
                 <motion.p
-                  className="flex items-center gap-2 font-heading text-[11px] font-extrabold uppercase tracking-[0.12em] text-primary sm:text-xs"
-                  initial={reduz ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
+                  className="hidden items-center gap-2 font-heading text-xs font-extrabold uppercase tracking-[0.12em] text-primary sm:flex"
+                  {...entra(0.3)}
                 >
                   <span className="h-[3px] w-6 rounded bg-accent" />
                   Dissídio / Convenção Coletiva 2026/2027
                 </motion.p>
                 <motion.h2
                   id="dissidio-popup-titulo"
-                  className="font-heading text-4xl font-black leading-[1.02] tracking-tight text-navy-deep sm:text-5xl"
-                  initial={reduz ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.38 }}
+                  className="font-heading text-[34px] font-black leading-[1.02] tracking-tight text-navy-deep sm:text-5xl"
+                  {...entra(0.36)}
                 >
                   Saiu o <span className="text-accent">reajuste!</span>
                 </motion.h2>
                 <motion.p
-                  className="text-base leading-relaxed text-brand-text/80 sm:text-lg"
-                  initial={reduz ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.46 }}
+                  className="text-[15px] leading-relaxed text-brand-text/80 sm:text-lg"
+                  {...entra(0.44)}
                 >
-                  Veja tudo o que o comerciário do ABC conquistou em 2026, confira se a convenção do seu segmento já saiu e calcule o seu novo salário.
+                  Confira se a convenção do seu segmento já saiu e calcule o seu novo salário.
+                  <span className="hidden sm:inline"> Veja também tudo o que o comerciário do ABC conquistou em 2026.</span>
                 </motion.p>
-                <motion.ul
-                  className="flex flex-wrap gap-2"
-                  initial={reduz ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.54 }}
-                >
-                  {['Fim da escala 6x1', 'Sede própria em São Caetano', 'Espaço da Beleza em Mauá'].map((t) => (
-                    <li key={t} className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-navy sm:text-[13px]">
+                <motion.ul className="hidden flex-wrap gap-2 sm:flex" {...entra(0.52)}>
+                  {CONQUISTAS.map((t) => (
+                    <li key={t} className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[13px] font-semibold text-navy">
                       <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                       {t}
                     </li>
                   ))}
                 </motion.ul>
                 <motion.div
-                  className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4"
-                  initial={reduz ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.62 }}
+                  className="mt-1 flex flex-col gap-1 sm:mt-2 sm:flex-row sm:items-center sm:gap-4"
+                  {...entra(0.6)}
                 >
                   <a
                     ref={botaoRef}
@@ -154,7 +177,7 @@ const DissidioPopup = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => { e.stopPropagation(); marcar(); setAberto(false); }}
-                    className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-4 font-heading text-base font-extrabold text-navy-deep shadow-lg shadow-accent/40 transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40"
+                    className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-6 py-3.5 font-heading text-base font-extrabold text-navy-deep shadow-lg shadow-accent/40 transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40 sm:px-7 sm:py-4"
                   >
                     <span className="relative z-10">Confira o seu reajuste</span>
                     <ArrowRight className="relative z-10 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -170,7 +193,7 @@ const DissidioPopup = () => {
                   <button
                     type="button"
                     onClick={(e) => { e.stopPropagation(); fechar(); }}
-                    className="rounded-full px-4 py-3 text-sm font-semibold text-brand-ui transition hover:text-primary"
+                    className="rounded-full px-4 py-2.5 text-sm font-semibold text-brand-ui transition hover:text-primary"
                   >
                     Agora não
                   </button>
