@@ -58,6 +58,10 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        navy: {
+          DEFAULT: '#092D56',
+          deep: '#061F3D',
+        },
         'brand-text': '#2B2B2B',
         'brand-ui': '#777777',
       },

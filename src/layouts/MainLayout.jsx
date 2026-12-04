@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from "@/components/ui/use-toast";
 import ContactSection from '@/components/ContactSection';
 import Img from '@/components/Img';
+import DissidioPopup from '@/components/DissidioPopup';
 import { WHATSAPP_NUMBER, PHONE_TEL, PHONE_DISPLAY, buildWhatsappUrl } from '@/lib/contact';
 
 const Dropdown = ({ item, isMobile, closeMenu }) => {
@@ -277,6 +278,7 @@ const MainLayout = () => {
 
       <main className="flex-grow pb-24">
         <Outlet />
+        <DissidioPopup />
       </main>
 
       {showContactSection && <ContactSection />}

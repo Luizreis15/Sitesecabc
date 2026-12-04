@@ -16,10 +16,10 @@ const Home = () => {
 
   const banners = [
     {
-      desktop: '/images/banners/Banner1_Desktop.png',
-      mobile: '/images/banners/Banner1_Mobile.png',
-      alt: 'Inauguração Nova Casa do Comerciário — São Caetano do Sul',
-      href: 'https://novasede.secabc.online',
+      desktop: '/images/banners/Banner_Dissidio2026_Desktop.jpg',
+      mobile: '/images/banners/Banner_Dissidio2026_Mobile.jpg',
+      alt: 'Saiu o reajuste! Dissídio/Convenção Coletiva 2026/2027 — confira o seu reajuste',
+      href: 'https://secdissidio.site',
     },
     {
       desktop: '/images/banners/Banner2_Desktop.png',
