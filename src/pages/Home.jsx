@@ -28,9 +28,9 @@ const Home = () => {
       href: 'https://www.veramo.com.br',
     },
     {
-      desktop: '/images/banners/Banner3_Desktop.png',
-      mobile: '/images/banners/Banner3_Mobile.png',
-      alt: 'Instagram SECABC',
+      desktop: '/images/banners/Banner_Institucional_Desktop.jpg',
+      mobile: '/images/banners/Banner_Institucional_Mobile.jpg',
+      alt: 'SECABC, ao seu lado em cada conquista. Siga @secabc_ no Instagram',
       href: 'https://www.instagram.com/secabc_',
     },
   ];
