@@ -89,7 +89,7 @@ const DissidioPopup = () => {
                 <motion.img
                   src="/images/dissidio/ademar-popup.png"
                   alt="Ademar Gonçalves Ferreira, presidente do SECABC"
-                  className="absolute bottom-[-46%] left-1/2 h-[190%] w-auto max-w-none -translate-x-1/2 drop-shadow-2xl sm:bottom-[-38%] sm:h-[150%]"
+                  className="absolute bottom-[-53%] left-1/2 h-[150%] w-auto max-w-none -translate-x-1/2 drop-shadow-2xl sm:bottom-[-30%] sm:h-[125%]"
                   initial={reduz ? false : { y: 50, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.25, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
