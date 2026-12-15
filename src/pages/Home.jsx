@@ -16,8 +16,8 @@ const Home = () => {
 
   const banners = [
     {
-      desktop: '/images/banners/Banner_Dissidio2026_Desktop.jpg',
-      mobile: '/images/banners/Banner_Dissidio2026_Mobile.jpg',
+      desktop: '/images/banners/Banner_Dissidio2026_v2_Desktop.jpg',
+      mobile: '/images/banners/Banner_Dissidio2026_v2_Mobile.jpg',
       alt: 'Saiu o reajuste! Dissídio/Convenção Coletiva 2026/2027 — confira o seu reajuste',
       href: 'https://dissidio.secabc.online',
     },
