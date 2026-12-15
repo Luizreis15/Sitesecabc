@@ -19,7 +19,7 @@ const Home = () => {
       desktop: '/images/banners/Banner_Dissidio2026_Desktop.jpg',
       mobile: '/images/banners/Banner_Dissidio2026_Mobile.jpg',
       alt: 'Saiu o reajuste! Dissídio/Convenção Coletiva 2026/2027 — confira o seu reajuste',
-      href: 'https://secdissidio.site',
+      href: 'https://dissidio.secabc.online',
     },
     {
       desktop: '/images/banners/Banner2_Desktop.png',
