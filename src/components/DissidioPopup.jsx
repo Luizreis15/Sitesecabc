@@ -7,7 +7,7 @@ import { X, ArrowRight } from 'lucide-react';
 // Abre uma vez por visita (sessionStorage) e leva para a página do dissídio.
 // Celular: cartão compacto com retrato no topo, sempre cabe na tela (altura máxima = viewport).
 // Desktop (sm+): duas colunas, foto de meio corpo à esquerda.
-const DESTINO = 'https://secdissidio.site';
+const DESTINO = 'https://dissidio.secabc.online';
 const CHAVE = 'popupDissidio2026';
 const CONQUISTAS = ['Fim da escala 6x1', 'Sede própria em São Caetano', 'Espaço da Beleza em Mauá'];
 
