@@ -28,10 +28,10 @@ const Home = () => {
       href: 'https://www.veramo.com.br',
     },
     {
-      desktop: '/images/banners/Banner_Institucional_Desktop.jpg',
-      mobile: '/images/banners/Banner_Institucional_Mobile.jpg',
-      alt: 'SECABC, ao seu lado em cada conquista. Siga @secabc_ no Instagram',
-      href: 'https://www.instagram.com/secabc_',
+      desktop: '/images/banners/Banner_Evoque_Desktop.jpg',
+      mobile: '/images/banners/Banner_Evoque_Mobile.jpg',
+      alt: 'Parceria Sindicato dos Comerciários do ABC e Evoque Academia: primeiro mês por R$ 29,90. Faça seu pré-cadastro',
+      href: 'https://evoque.secabc.online/?utm_source=site&utm_medium=banner&utm_campaign=evoque',
     },
   ];
 
